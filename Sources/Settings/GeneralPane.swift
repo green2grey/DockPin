@@ -19,7 +19,7 @@ struct GeneralPane: View {
                 } label: {
                     RowLabel(
                         title: L("Language"),
-                        caption: L("Automatic follows the language your Mac uses.")
+                        caption: L("Follow System matches the language your Mac uses.")
                     )
                 }
             }

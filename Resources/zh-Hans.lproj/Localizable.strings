@@ -17,7 +17,7 @@
 "At least one display has to stay allowed." = "至少要保留一台允许的显示器。";
 "Auto-switch Profiles now switches." = "自动切换配置现在真的会切换了。";
 "Auto-switching" = "自动切换";
-"Automatic follows the language your Mac uses." = "自动跟随 Mac 的系统语言。";
+"Follow System matches the language your Mac uses." = "自动跟随 Mac 的系统语言。";
 "Bottom" = "底部";
 "Brings the Dock back to the allowed display by briefly moving the pointer to its edge." = "短暂把指针移到允许显示器的边缘，从而把程序坞拉回来。";
 "Cancel" = "取消";
