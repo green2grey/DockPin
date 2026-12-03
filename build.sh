@@ -78,6 +78,11 @@ if [ -z "$SIGN_ID" ]; then
     SIGN_ID="$(security find-identity -v -p codesigning \
         | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -n 1)"
 fi
+# A release always has the updater. With this variable set, Package.swift leaves Sparkle out,
+# and a copy released that way could never update itself again.
+[ -z "${DOCKPIN_WITHOUT_SPARKLE+set}" ] \
+    || fail "DOCKPIN_WITHOUT_SPARKLE is set; unset it to build a release (releases always include the updater)"
+
 [ -n "$SIGN_ID" ] || fail "no Developer ID Application identity in the keychain (or set DOCKPIN_SIGN_ID)"
 security find-identity -v -p codesigning | grep -Fq "$SIGN_ID" \
     || fail "signing identity not found or not valid: $SIGN_ID"
@@ -113,6 +118,10 @@ BIN_PATH="$(swift build "${BUILD_FLAGS[@]}" --show-bin-path)"
 
 [ -x "$BIN_PATH/$APP" ] || fail "built executable not found at $BIN_PATH/$APP"
 [ -d "$BIN_PATH/Sparkle.framework" ] || fail "Sparkle.framework not found in $BIN_PATH"
+# The framework can be left in the build folder by an earlier build; what counts is that this
+# executable uses it.
+otool -L "$BIN_PATH/$APP" | grep -q "Sparkle.framework" \
+    || fail "the built executable does not link Sparkle; it could never update itself"
 
 # ── Assemble the bundle ─────────────────────────────────────────────────────
 

@@ -88,7 +88,12 @@ enum HelpContent {
         body(L("Turn off Show in menu bar under Settings → General. To get back to Settings, open DockPin again from Applications or Spotlight. The icon returns on its own while DockPin needs your attention, for example if Accessibility access is lost."))
 
         heading(L("Updates"))
-        body(L("DockPin checks for updates on its own unless you turn that off under Settings → General. When one is found, the menu shows Update Available… and the Updates section there offers to install it; checking, downloading and installing all happen in that section, along with a list of what’s new. After an update, DockPin shows What’s New once; it stays available under Settings → General."))
+        if UpdateController.isSparkleBuilt {
+            body(L("DockPin checks for updates on its own unless you turn that off under Settings → General. When one is found, the menu shows Update Available… and the Updates section there offers to install it; checking, downloading and installing all happen in that section, along with a list of what’s new. After an update, DockPin shows What’s New once; it stays available under Settings → General."))
+        } else {
+            // Built without Sparkle: there is no check to describe, and no setting for it.
+            body(L("This copy of DockPin gets new versions from the package manager that installed it."))
+        }
 
         heading(L("Launch at Login"))
         body(L("Turn on Launch at login under Settings → General so DockPin starts when you log in."))

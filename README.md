@@ -89,6 +89,8 @@ Package managers that update DockPin themselves (Nix, a Homebrew formula built f
 DOCKPIN_WITHOUT_SPARKLE=1 swift build -c release
 ```
 
+This gives you the executable only. The app around it is yours to assemble, the way `build-dev.sh` does but without `Sparkle.framework`: `Info.plist` goes in `Contents`, and `DockPin.icns`, `CHANGELOG.md` and every `.lproj` folder from `Resources` go in `Contents/Resources`. Leave out the language folders and DockPin is English only; leave out the changelog and What's New opens the releases page in a browser instead.
+
 That copy never checks for updates; Settings → General says the package manager updates it. Such builds are not official releases and are not signed with the maintainer's Developer ID, so after an update macOS may ask for Accessibility access again.
 
 ## What's new
