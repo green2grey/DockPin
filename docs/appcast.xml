@@ -3,6 +3,28 @@
     <channel>
         <title>DockPin</title>
         <item>
+            <title>2.3</title>
+            <pubDate>Thu, 03 Dec 2026 00:22:46 +0000</pubDate>
+            <sparkle:version>230</sparkle:version>
+            <sparkle:shortVersionString>2.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <sparkle:fullReleaseNotesLink>https://github.com/green2grey/DockPin/releases/tag/v2.3</sparkle:fullReleaseNotesLink>
+            <description><![CDATA[
+<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;margin:14px}h3{font-size:13px;margin:14px 0 4px}h3:first-of-type{margin-top:0}ul{margin:0;padding-left:18px}li{margin:3px 0}</style>
+<h3>New</h3>
+<ul>
+<li>Simplified Chinese. DockPin's menu, Settings, help and messages are now available in 简体中文.</li>
+<li>A Language setting under Settings → General: Follow System, English or 简体中文. It takes effect right away, with no relaunch.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>For people who package DockPin: it can be built without the built-in updater, so a package manager such as Nix can keep it up to date instead. The regular download still updates itself.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/green2grey/DockPin/releases/download/v2.3/DockPin.zip" type="application/octet-stream" sparkle:edSignature="spe91NZk7tjgqBoYZ3bk3sZbAS2l+8mfzn1STKcek/srecwu4BtTo/HR0q+5RkmRpFEXDk460i+KeA1Pqk45Ag==" length="2352086"/>
+        </item>
+        <item>
             <title>2.2</title>
             <pubDate>Tue, 10 Nov 2026 22:02:15 +0000</pubDate>
             <sparkle:version>220</sparkle:version>
