@@ -6,6 +6,15 @@ offered that update, and in the app under Settings → General → What's New.
 Keep each item on one line and in plain words: the build script turns the entry for the version
 being released into the update feed's release notes.
 
+## 2.3
+
+### New
+- Simplified Chinese. DockPin's menu, Settings, help and messages are now available in 简体中文.
+- A Language setting under Settings → General: Follow System, English or 简体中文. It takes effect right away, with no relaunch.
+
+### Improved
+- For people who package DockPin: it can be built without the built-in updater, so a package manager such as Nix can keep it up to date instead. The regular download still updates itself.
+
 ## 2.2
 
 ### New
