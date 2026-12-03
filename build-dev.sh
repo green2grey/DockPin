@@ -66,7 +66,10 @@ fi
 
 cp "$DIR/DockPin.icns" "$CONTENTS/Resources/"
 cp "$DIR/CHANGELOG.md" "$CONTENTS/Resources/"
-ditto "$DIR/Resources/zh-Hans.lproj" "$CONTENTS/Resources/zh-Hans.lproj"
+# Every language folder, English included (see Resources/en.lproj/Localizable.strings).
+for lproj in "$DIR"/Resources/*.lproj; do
+    ditto "$lproj" "$CONTENTS/Resources/$(basename "$lproj")"
+done
 # ditto keeps the framework's symlinks and permissions intact.
 ditto "$BIN_PATH/Sparkle.framework" "$CONTENTS/Frameworks/Sparkle.framework"
 

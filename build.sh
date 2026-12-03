@@ -124,7 +124,11 @@ cp "$BIN_PATH/$APP" "$CONTENTS/MacOS/"
 cp "$DIR/Info.plist" "$CONTENTS/"
 cp "$DIR/DockPin.icns" "$CONTENTS/Resources/"
 cp "$DIR/CHANGELOG.md" "$CONTENTS/Resources/"
-ditto "$DIR/Resources/zh-Hans.lproj" "$CONTENTS/Resources/zh-Hans.lproj"
+# Every language folder, English included: its table is empty, but the folder is what tells
+# macOS the app has English (see Resources/en.lproj/Localizable.strings).
+for lproj in "$DIR"/Resources/*.lproj; do
+    ditto "$lproj" "$CONTENTS/Resources/$(basename "$lproj")"
+done
 # ditto keeps the framework's symlinks and permissions intact; cp -R can break them.
 ditto "$BIN_PATH/Sparkle.framework" "$CONTENTS/Frameworks/Sparkle.framework"
 

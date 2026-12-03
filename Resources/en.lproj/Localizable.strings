@@ -1,0 +1,7 @@
+/*
+   English is the text in the source: L("…") returns its key as it is, so this table is empty.
+
+   The folder is what matters. It tells macOS that DockPin has English. If the only language
+   folder in the app were Chinese, macOS could choose Chinese for everything it words or
+   formats itself (dates, alert buttons, the updater's messages) on a Mac set to English.
+*/

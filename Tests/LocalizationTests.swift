@@ -72,6 +72,27 @@ import Testing
         #expect(localization.locale.identifier.hasPrefix("en"))
     }
 
+    /// Following the system, the Mac's own locale is used while it is in the interface
+    /// language, and not when macOS and DockPin settled on different languages.
+    @Test func followingTheSystemNeverMixesTwoLanguages() {
+        func identifier(_ language: AppLanguage, system: String?) -> String {
+            Localization.formattingLocale(for: language, system: system.map(Locale.init(identifier:))).identifier
+        }
+
+        // The usual case: the regional formats of the Mac are kept.
+        #expect(identifier(.english, system: "en_GB") == "en_GB")
+        #expect(identifier(.simplifiedChinese, system: "zh_CN") == "zh_CN")
+
+        // Traditional Chinese first: a Chinese interface, while macOS resolved the app to English.
+        #expect(identifier(.simplifiedChinese, system: "en_TW") == "zh-Hans")
+        // Japanese first, then Chinese: an English interface, while macOS resolved it to Chinese.
+        #expect(identifier(.english, system: "zh-Hans_JP") == "en")
+
+        // A language chosen in Settings doesn't consult the system at all.
+        #expect(identifier(.english, system: nil) == "en")
+        #expect(identifier(.simplifiedChinese, system: nil) == "zh-Hans")
+    }
+
     /// The table that ships with the app has to parse, and has to cover the interface.
     @Test func shippedChineseTableCoversTheInterface() throws {
         let repositoryRoot = URL(fileURLWithPath: #filePath)
@@ -201,5 +222,25 @@ import Testing
         let plist = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil)
         let info = try #require(plist as? [String: Any])
         #expect(info["CFBundleDevelopmentRegion"] as? String == "en")
+    }
+
+    /// The development region alone leaves it to macOS to count English among the app's
+    /// languages. An English folder in the bundle makes that certain on every version of macOS,
+    /// so it has to exist, and the build scripts have to copy every language folder.
+    @Test func englishHasALanguageFolderThatTheBuildScriptsCopy() throws {
+        let resources = Self.repositoryRoot.appendingPathComponent("Resources")
+        let folders = try FileManager.default.contentsOfDirectory(atPath: resources.path)
+            .filter { $0.hasSuffix(".lproj") }
+            .sorted()
+        #expect(folders.contains("en.lproj"))
+        for folder in folders {
+            let table = resources.appendingPathComponent(folder).appendingPathComponent("Localizable.strings")
+            #expect(FileManager.default.fileExists(atPath: table.path), "\(folder) has no Localizable.strings")
+        }
+
+        for script in ["build.sh", "build-dev.sh"] {
+            let text = try String(contentsOf: Self.repositoryRoot.appendingPathComponent(script), encoding: .utf8)
+            #expect(text.contains(#"for lproj in "$DIR"/Resources/*.lproj"#), "\(script) doesn't copy every language folder")
+        }
     }
 }

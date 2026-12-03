@@ -63,13 +63,23 @@ final class Localization: ObservableObject {
     }
 
     /// A locale that matches the interface language, for dates and lists that macOS formats
-    /// for us. Following the system means following the system's locale too.
+    /// for us.
     var locale: Locale {
-        switch preference {
-        case .system: return .autoupdatingCurrent
-        case .english: return Locale(identifier: "en")
-        case .simplifiedChinese: return Locale(identifier: "zh-Hans")
+        Self.formattingLocale(for: resolved, system: preference == .system ? .autoupdatingCurrent : nil)
+    }
+
+    /// Following the system keeps the system's locale, which carries the user's regional
+    /// formats, but only while it is in the interface language. The two can differ: macOS
+    /// matches the whole list of preferred languages against the app's languages, while
+    /// `systemDefault` reads the first one. A Mac set to Traditional Chinese gets a Simplified
+    /// Chinese interface from us and an English locale from macOS; without this, "3 hours ago"
+    /// would turn up in the middle of a Chinese sentence.
+    static func formattingLocale(for language: AppLanguage, system: Locale?) -> Locale {
+        let own = Locale(identifier: language == .simplifiedChinese ? "zh-Hans" : "en")
+        if let system, system.language.languageCode == own.language.languageCode {
+            return system
         }
+        return own
     }
 
     /// The text for `key`, in the resolved language.
