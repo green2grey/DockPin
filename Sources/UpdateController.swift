@@ -1,5 +1,5 @@
 import AppKit
-#if canImport(Sparkle)
+#if !DOCKPIN_WITHOUT_SPARKLE
 import Sparkle
 #endif
 
@@ -64,7 +64,7 @@ enum UpdateStage: Sendable {
 @MainActor
 final class UpdateController: NSObject {
     /// False when DockPin was built with `DOCKPIN_WITHOUT_SPARKLE`, so a package manager updates it.
-    #if canImport(Sparkle)
+    #if !DOCKPIN_WITHOUT_SPARKLE
     nonisolated static let isSparkleBuilt = true
     #else
     nonisolated static let isSparkleBuilt = false
@@ -83,7 +83,7 @@ final class UpdateController: NSObject {
     /// Sparkle wants the update interface in front of the user.
     var onShowInFocus: (() -> Void)?
 
-    #if canImport(Sparkle)
+    #if !DOCKPIN_WITHOUT_SPARKLE
     private var updater: SPUUpdater?
     #endif
     private var cancelAction: (() -> Void)?
@@ -94,7 +94,7 @@ final class UpdateController: NSObject {
 
     // MARK: - Updater
 
-    #if canImport(Sparkle)
+    #if !DOCKPIN_WITHOUT_SPARKLE
     func start() {
         let updater = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: self, delegate: nil)
         self.updater = updater
@@ -304,7 +304,7 @@ final class UpdateController: NSObject {
 
 // MARK: - Sparkle
 
-#if canImport(Sparkle)
+#if !DOCKPIN_WITHOUT_SPARKLE
 extension UpdateInfo {
     init(_ item: SUAppcastItem) {
         self.init(

@@ -17,7 +17,10 @@ let package = Package(
         .executableTarget(
             name: "DockPin",
             dependencies: withSparkle ? ["Sparkle"] : [],
-            path: "Sources"
+            path: "Sources",
+            // The source asks for this flag, not whether Sparkle can be imported: a build folder
+            // that has built with Sparkle before still holds the framework, and would answer yes.
+            swiftSettings: withSparkle ? [] : [.define("DOCKPIN_WITHOUT_SPARKLE")]
         ),
         .testTarget(
             name: "DockPinTests",
