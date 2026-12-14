@@ -3,6 +3,22 @@
     <channel>
         <title>DockPin</title>
         <item>
+            <title>2.3.1</title>
+            <pubDate>Mon, 14 Dec 2026 22:02:26 +0000</pubDate>
+            <sparkle:version>231</sparkle:version>
+            <sparkle:shortVersionString>2.3.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <sparkle:fullReleaseNotesLink>https://github.com/green2grey/DockPin/releases/tag/v2.3.1</sparkle:fullReleaseNotesLink>
+            <description><![CDATA[
+<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;margin:14px}h3{font-size:13px;margin:14px 0 4px}h3:first-of-type{margin-top:0}ul{margin:0;padding-left:18px}li{margin:3px 0}</style>
+<ul>
+<li>The menu bar icon no longer shows a tooltip. It only repeated the first line of the menu, and came up whenever the pointer passed the menu bar.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/green2grey/DockPin/releases/download/v2.3.1/DockPin.zip" type="application/octet-stream" sparkle:edSignature="sX9ih5AnxDEffv6e4hsb17whS1wwuQ+FckGoeJ8jILSx0heZ8vdYPg0p/RIFjjkN+xMsMRqpp2Hv5NAhQ/NUBg==" length="2352130"/>
+        </item>
+        <item>
             <title>2.3</title>
             <pubDate>Thu, 03 Dec 2026 00:22:46 +0000</pubDate>
             <sparkle:version>230</sparkle:version>
