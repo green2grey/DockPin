@@ -42,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Lifecycle
 
     /// Rebuilds the parts of the interface that are made once and kept: the main menu, the
-    /// status item's tooltip, and the window title. Menus that are filled on demand pick the
+    /// status item's description, and the window title. Menus that are filled on demand pick the
     /// language up by themselves.
     private func applyLanguageChange() {
         MainMenu.install()

@@ -28,37 +28,38 @@ extension AppDelegate {
 
         let symbol: String
         let fallback: String
-        let tooltip: String
+        // What VoiceOver reads for the icon. It is not shown as a tooltip: that only repeated the
+        // first line of the menu, every time the pointer passed the menu bar.
+        let description: String
 
         // A filled pin only while the Dock is actually being held in place.
         switch lockStatus {
         case .notConfigured:
             symbol = "pin.slash"
             fallback = "lock.open"
-            tooltip = L("DockPin — Not set up")
+            description = L("DockPin — Not set up")
         case .disabled:
             symbol = "pin"
             fallback = "lock"
-            tooltip = L("DockPin — Off")
+            description = L("DockPin — Off")
         case .locking:
             symbol = "pin.fill"
             fallback = "lock.fill"
-            tooltip = L("DockPin — %@", profileName)
+            description = L("DockPin — %@", profileName)
         case .needsAccessibility, .tapUnavailable:
             symbol = "exclamationmark.triangle"
             fallback = "lock.slash"
-            tooltip = L("DockPin — %@", lockStatus.explanation(dockEdge: DockEdge.current()) ?? L("Not running"))
+            description = L("DockPin — %@", lockStatus.explanation(dockEdge: DockEdge.current()) ?? L("Not running"))
         case .separateSpacesOff, .allowedDisplayMissing, .edgeBlocked:
             symbol = "pin"
             fallback = "lock"
-            tooltip = L("DockPin — %@ (%@)", profileName, lockStatus.explanation(dockEdge: DockEdge.current()) ?? L("idle"))
+            description = L("DockPin — %@ (%@)", profileName, lockStatus.explanation(dockEdge: DockEdge.current()) ?? L("idle"))
         }
 
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: tooltip)
-            ?? NSImage(systemSymbolName: fallback, accessibilityDescription: tooltip)
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: description)
+            ?? NSImage(systemSymbolName: fallback, accessibilityDescription: description)
         image?.isTemplate = true
         button.image = image
-        button.toolTip = tooltip
     }
 
     fileprivate func populateMenu(_ menu: NSMenu) {
