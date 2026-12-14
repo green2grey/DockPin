@@ -61,7 +61,8 @@ private let repositoryRoot = URL(fileURLWithPath: #filePath).deletingLastPathCom
         let entries = Changelog.parse(text)
         let entry = try #require(entries.first { $0.version == version }, "CHANGELOG.md has no entry for \(version)")
         #expect(entries.first?.version == version, "the newest entry should be the version being built")
-        #expect(entry.items.count >= 3)
+        // One item is enough: a patch release can be a single change.
+        #expect(!entry.items.isEmpty)
         // The build script turns each item into one line of the feed; keep them plain.
         #expect(entry.items.allSatisfy { !$0.contains("**") && !$0.contains("`") && !$0.contains("](") })
     }

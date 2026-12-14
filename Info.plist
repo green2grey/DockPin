@@ -9,9 +9,9 @@
     <key>CFBundleIdentifier</key>
     <string>com.green2grey.DockPin</string>
     <key>CFBundleVersion</key>
-    <string>230</string>
+    <string>231</string>
     <key>CFBundleShortVersionString</key>
-    <string>2.3</string>
+    <string>2.3.1</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleExecutable</key>
