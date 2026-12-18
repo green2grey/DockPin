@@ -78,7 +78,34 @@ struct DisplaySnapshot: Sendable {
             )
         }
 
-        return DisplaySnapshot(displays: displays)
+        return DisplaySnapshot(displays: disambiguatingUnserialed(displays))
+    }
+
+    /// Displays that report no serial number can't be told apart by vendor and model alone, so
+    /// two identical monitors would share one stored ID and could never be allowed or disallowed
+    /// one at a time. Give each such display a synthetic serial from its place in the arrangement
+    /// (left to right, then top to bottom) among the displays of the same vendor and model.
+    /// The synthetic serial is never 0 or 0xFFFFFFFF, so `hasSerial` is true and the stored ID
+    /// names that one position. IDs stored without a serial still cover every display of the
+    /// model, as before.
+    static let syntheticSerialTag: UInt32 = 0xD0C0_0000
+
+    static func disambiguatingUnserialed(_ displays: [DisplayDescriptor]) -> [DisplayDescriptor] {
+        var result = displays
+        let unserialed = displays.indices.filter { !displays[$0].stableID.hasSerial }
+        let groups = Dictionary(grouping: unserialed) { displays[$0].stableID.vendorModelKey }
+        for (_, indices) in groups {
+            let ordered = indices.sorted { a, b in
+                let fa = displays[a].frame, fb = displays[b].frame
+                if fa.minX != fb.minX { return fa.minX < fb.minX }
+                if fa.minY != fb.minY { return fa.minY < fb.minY }
+                return displays[a].displayID < displays[b].displayID
+            }
+            for (ordinal, index) in ordered.enumerated() {
+                result[index].stableID.serial = syntheticSerialTag | UInt32(ordinal + 1)
+            }
+        }
+        return result
     }
 
     func filtered(for mirroringPolicy: MirroringPolicy) -> [DisplayDescriptor] {
