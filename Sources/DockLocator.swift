@@ -13,7 +13,7 @@ enum DockLocation: Equatable, Sendable {
 /// Finds the Dock's display from the window server and screen geometry.
 ///
 /// This deliberately avoids the Accessibility API: those calls are synchronous round trips to the
-/// Dock process, and DockPin's event tap is serviced on the same (main) thread.
+/// Dock process, and would freeze DockPin's interface whenever the Dock is slow to answer.
 enum DockLocator {
     typealias Display = (id: CGDirectDisplayID, bounds: CGRect)
     typealias Screen = (id: CGDirectDisplayID, frame: CGRect, visibleFrame: CGRect)
