@@ -3,6 +3,22 @@
     <channel>
         <title>DockPin</title>
         <item>
+            <title>2.3.2</title>
+            <pubDate>Thu, 24 Dec 2026 22:42:38 +0000</pubDate>
+            <sparkle:version>232</sparkle:version>
+            <sparkle:shortVersionString>2.3.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <sparkle:fullReleaseNotesLink>https://github.com/green2grey/DockPin/releases/tag/v2.3.2</sparkle:fullReleaseNotesLink>
+            <description><![CDATA[
+<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;margin:14px}h3{font-size:13px;margin:14px 0 4px}h3:first-of-type{margin-top:0}ul{margin:0;padding-left:18px}li{margin:3px 0}</style>
+<ul>
+<li>Two monitors of the same model can now be turned on or off separately, even if they don't report a serial number. DockPin tells them apart by where they sit in System Settings → Displays → Arrange, so if you swap them there, your choice stays with the position.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/green2grey/DockPin/releases/download/v2.3.2/DockPin.zip" type="application/octet-stream" sparkle:edSignature="azjJVQG3FS9A1Up7oTgR8qPNH/fzBK25IdXCtK5vwBZDSdVK6EdHOn0TIqWqW9YIDfCkn65K9MZc0yFcvLVaBg==" length="2361805"/>
+        </item>
+        <item>
             <title>2.3.1</title>
             <pubDate>Mon, 14 Dec 2026 22:02:26 +0000</pubDate>
             <sparkle:version>231</sparkle:version>
