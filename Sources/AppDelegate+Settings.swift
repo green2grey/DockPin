@@ -98,20 +98,22 @@ extension AppDelegate: SettingsActions {
 
     func setDisplay(_ display: DisplayRow, allowed: Bool) {
         guard isConfigured, let active = profileManager.activeProfile else { return }
+        let snapshot = DisplaySnapshot.current()
 
         if allowed {
             profileManager.updateProfile(id: active.id) { $0.allowedDisplays.insert(display.stableID) }
         } else {
-            let covering = active.allowedIDs(covering: display.stableID)
+            let connected = snapshot.filtered(for: active.mirroringPolicy).map(\.stableID)
+            let remaining = active.allowedDisplays(turningOff: display.stableID, connected: connected)
             // A profile always keeps one allowed display.
-            guard active.allowedDisplays.count - covering.count >= 1 else {
+            guard !remaining.isEmpty else {
                 refreshSettingsState()
                 return
             }
-            profileManager.updateProfile(id: active.id) { $0.allowedDisplays.subtract(covering) }
+            profileManager.updateProfile(id: active.id) { $0.allowedDisplays = remaining }
         }
 
-        applyCurrentState(snapshot: .current(), attemptReanchor: true)
+        applyCurrentState(snapshot: snapshot, attemptReanchor: true)
     }
 
     func setOverrideModifier(_ modifier: ModifierOption) {
