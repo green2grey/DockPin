@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DockPin — Pin Your Dock</title>
-<meta name="description" content="Keep your Mac's Dock exactly where you want it. DockPin locks the Dock to selected displays, warns on blocked layouts, and helps re-anchor it after your setup changes.">
+<meta name="description" content="Keep your Mac's Dock exactly where you want it. DockPin locks the Dock to selected displays, warns on blocked layouts, and brings it back after your setup changes.">
 <meta property="og:title" content="DockPin — Pin Your Dock">
 <meta property="og:description" content="Keep your Mac's Dock exactly where you want it. Locks the Dock to selected displays with profile switching and blocked-edge warnings.">
 <meta property="og:image" content="https://green2grey.github.io/DockPin/icon.png">
@@ -852,7 +852,7 @@
         <span class="demo-toggle on" id="demo-enable"></span>
       </div>
       <div class="demo-item" id="demo-reanchor">
-        <span class="demo-item-left">Re-anchor Dock Now</span>
+        <span class="demo-item-left">Bring Dock Back</span>
       </div>
       <div class="demo-item demo-has-sub" id="menu-profiles">
         <span class="demo-item-left">Profile</span>
@@ -987,14 +987,13 @@
   <div class="whats-new-inner">
     <div>
       <div class="whats-new-heading">What's<br>new</div>
-      <span class="whats-new-version">V2.2</span>
+      <span class="whats-new-version">V2.3</span>
     </div>
     <ul>
-      <li>A Settings window, and a shorter menu</li>
-      <li>The Dock returns after wake, unlock and display changes</li>
-      <li>Any key can be the override key</li>
-      <li>Hide the menu bar icon</li>
-      <li>Re-anchoring works again on current macOS</li>
+      <li>Two monitors of the same model can be set separately</li>
+      <li>Available in English and Simplified Chinese</li>
+      <li>Choose the language in Settings, with no relaunch</li>
+      <li>No more tooltip on the menu bar icon</li>
       <li><a href="https://github.com/green2grey/DockPin/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Everything in the changelog</a></li>
     </ul>
   </div>
@@ -1150,7 +1149,7 @@
     showToast(state.enabled ? 'Dock pinned' : 'Dock free to move');
   });
 
-  // Re-anchor: send the Dock back to an allowed display
+  // Bring Dock Back: send the Dock back to an allowed display
   document.getElementById('demo-reanchor').addEventListener('click', () => {
     const allowed = Object.keys(state.displays).filter(k => state.displays[k]);
     if (!state.enabled) {
