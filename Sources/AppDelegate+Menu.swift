@@ -103,7 +103,7 @@ extension AppDelegate {
             pin.toolTip = state.pinningEnabled ? nil : state.enableBlockedReason
             menu.addItem(pin)
 
-            let reanchor = NSMenuItem(title: L("Re-anchor Dock Now"), action: #selector(reanchorFromMenu), keyEquivalent: "")
+            let reanchor = NSMenuItem(title: L("Bring Dock Back"), action: #selector(reanchorFromMenu), keyEquivalent: "")
             reanchor.target = self
             reanchor.isEnabled = state.reanchorDisabledReason == nil
             reanchor.toolTip = state.reanchorDisabledReason

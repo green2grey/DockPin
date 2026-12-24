@@ -7,7 +7,10 @@ struct SettingsView: View {
     @ObservedObject var model: SettingsModel
     @ObservedObject private var localization = Localization.shared
 
-    static let size = CGSize(width: 780, height: 580)
+    /// Tall enough for the Displays pane with two displays, without scrolling.
+    static let size = CGSize(width: 780, height: 712)
+    /// For screens that are smaller than that; the panes scroll.
+    static let minimumHeight: CGFloat = 480
     static let sidebarWidth: CGFloat = 210
     /// Room for the window's close/minimise buttons, which sit over the sidebar.
     static let titleBarInset: CGFloat = 52
@@ -32,7 +35,7 @@ struct SettingsView: View {
         }
         // Fixed width; the height follows the window, whose content view includes the title bar.
         .frame(minWidth: Self.size.width, maxWidth: Self.size.width,
-               minHeight: Self.size.height, maxHeight: .infinity)
+               minHeight: Self.minimumHeight, maxHeight: .infinity)
         .ignoresSafeArea(.container, edges: .top)
         // Redraw from scratch when the language changes, so every label is rebuilt.
         .id(localization.resolved)

@@ -55,11 +55,11 @@ enum HelpContent {
         heading(L("Getting Started"))
         numbered(1, L("Grant Accessibility permission when prompted (System Settings → Privacy & Security → Accessibility). DockPin notices within a couple of seconds; no relaunch needed. The menu bar icon shows a warning triangle while access is missing."))
         numbered(2, L("Click DockPin in the menu bar and choose DockPin Settings…."))
-        numbered(3, L("Under Displays, switch on the displays the Dock is allowed on."))
+        numbered(3, L("Under Displays, choose the displays the Dock is allowed on: click them on the map, or use the switches."))
         numbered(4, L("Turn on Pin the Dock."))
 
         heading(L("The Menu"))
-        body(L("The menu bar icon is a filled pin while the Dock is being held in place. Its menu shows what DockPin is doing and has the everyday actions: Pin the Dock, Re-anchor Dock Now, and a profile switcher once you have more than one profile. Everything else is in Settings."))
+        body(L("The menu bar icon is a filled pin while the Dock is being held in place. Its menu shows what DockPin is doing and has the everyday actions: Pin the Dock, Bring Dock Back, and a profile switcher once you have more than one profile. Everything else is in Settings."))
 
         heading(L("Profiles"))
         body(L("A profile stores:"))
@@ -75,9 +75,9 @@ enum HelpContent {
         heading(L("Dock Position"))
         body(L("DockPin follows the Dock position set in macOS (Left, Bottom, or Right). If another display fully covers the chosen edge of a display, macOS won’t place the Dock there, and DockPin says so next to that display."))
 
-        heading(L("Re-anchor Dock Now"))
-        body(L("macOS does not provide any way for apps to move the Dock to a specific display. Re-anchor briefly moves the pointer to the allowed display’s edge and back, which is the gesture macOS uses to relocate the Dock. This is best-effort — it may not work in every situation."))
-        body(L("Re-anchor is available when exactly one connected display is allowed and its Dock edge is free. DockPin also checks on its own when it starts, when you turn pinning on or switch profiles, when displays change, and after your Mac wakes or unlocks. Those automatic checks only take the pointer if the Dock is actually on the wrong display, and they wait while you’re holding a mouse button."))
+        heading(L("Bring Dock Back"))
+        body(L("macOS does not provide any way for apps to move the Dock to a specific display. Bring Dock Back briefly moves the pointer to the allowed display’s edge and back, which is the gesture macOS uses to relocate the Dock. This is best-effort — it may not work in every situation."))
+        body(L("Bring Dock Back is available when exactly one connected display is allowed and its Dock edge is free. DockPin also checks on its own when it starts, when you turn pinning on or switch profiles, when displays change, and after your Mac wakes or unlocks. Those automatic checks only take the pointer if the Dock is actually on the wrong display, and they wait while you’re holding a mouse button."))
         body(L("If you move the Dock yourself while holding the override key, DockPin leaves it there until your displays change or your Mac next wakes or unlocks."))
 
         heading(L("Override Key"))

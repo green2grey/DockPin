@@ -70,7 +70,11 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.contentViewController = NSHostingController(rootView: SettingsView(model: model))
         // With a full-size content view the content is as tall as the whole frame.
-        window.setFrame(NSRect(origin: window.frame.origin, size: SettingsView.size), display: false)
+        var size = SettingsView.size
+        if let available = NSScreen.main?.visibleFrame.height {
+            size.height = max(min(size.height, available), SettingsView.minimumHeight)
+        }
+        window.setFrame(NSRect(origin: window.frame.origin, size: size), display: false)
         return window
     }
 }

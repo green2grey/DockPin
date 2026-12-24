@@ -114,6 +114,27 @@ enum SettingsPreviewRenderer {
         managedInputs.showsAutomaticUpdateToggle = false
         managedInputs.canCheckForUpdates = false
 
+        // Two monitors of one model without a serial, next to the laptop, and the Dock on the left.
+        func twins(edge: DockEdge) -> SettingsState {
+            func twin(_ id: CGDirectDisplayID, x: CGFloat) -> DisplayDescriptor {
+                DisplayDescriptor(displayID: id, stableID: DisplayStableID(vendorID: 8944, modelID: 14923, serial: 0),
+                                  localizedName: "HP P22 G4 (\(id - 6))", frame: CGRect(x: x, y: 180, width: 1920, height: 1080),
+                                  isBuiltIn: false, isMirroredSecondary: false)
+            }
+            var displays = snapshot.displays.filter(\.isBuiltIn)
+            displays[0].frame = CGRect(x: 0, y: 0, width: 1470, height: 956)
+            let arranged = DisplaySnapshot(displays: DisplaySnapshot.disambiguatingUnserialed(
+                displays + [twin(7, x: 1470), twin(8, x: 3390)]))
+            var desk = work
+            desk.allowedDisplays = [edge == .left ? laptop : arranged.displays[1].stableID, arranged.displays[2].stableID]
+            var twinInputs = inputs([desk], active: desk, status: .locking)
+            twinInputs.snapshot = arranged
+            twinInputs.dockEdge = edge
+            twinInputs.reachability = DisplayLayoutAnalyzer.reachabilityMap(snapshot: arranged, edge: edge)
+            twinInputs.dockDisplay = edge == .left ? 1 : 7
+            return SettingsState(twinInputs)
+        }
+
         func general(_ name: String, _ status: UpdateStatus) -> Scene {
             var updating = generalInputs
             updating.updateStatus = status
@@ -138,6 +159,8 @@ enum SettingsPreviewRenderer {
             Scene(name: "2-displays-needs-access", pane: .displays, state: SettingsState(waitingInputs)),
             Scene(name: "3-displays-off", pane: .displays, state: SettingsState(offInputs)),
             Scene(name: "4-displays-first-run", pane: .displays, state: SettingsState()),
+            Scene(name: "15-displays-twins", pane: .displays, state: twins(edge: .bottom)),
+            Scene(name: "16-displays-side-dock", pane: .displays, state: twins(edge: .left)),
             Scene(name: "5-profiles", pane: .profiles, state: SettingsState(pausedInputs)),
             Scene(name: "6-general", pane: .general, state: SettingsState(generalInputs)),
             Scene(name: "7-general-hidden-icon", pane: .general, state: SettingsState(hiddenInputs)),
