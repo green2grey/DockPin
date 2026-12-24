@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: macos-26
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Release build
+            without_sparkle: ''
+          - name: Build without Sparkle
+            without_sparkle: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the tests
+        run: |
+          # Package.swift looks at whether this is set at all, so an empty value has to go.
+          if [ -z "$DOCKPIN_WITHOUT_SPARKLE" ]; then unset DOCKPIN_WITHOUT_SPARKLE; fi
+          swift test
+        env:
+          DOCKPIN_WITHOUT_SPARKLE: ${{ matrix.without_sparkle }}
+      - name: Build the dev copy
+        if: matrix.without_sparkle == ''
+        run: ./build-dev.sh
