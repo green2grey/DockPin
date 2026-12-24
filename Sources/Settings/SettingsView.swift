@@ -8,7 +8,7 @@ struct SettingsView: View {
     @ObservedObject private var localization = Localization.shared
 
     /// Tall enough for the Displays pane with two displays, without scrolling.
-    static let size = CGSize(width: 780, height: 712)
+    static let size = CGSize(width: 780, height: 730)
     /// For screens that are smaller than that; the panes scroll.
     static let minimumHeight: CGFloat = 480
     static let sidebarWidth: CGFloat = 210
