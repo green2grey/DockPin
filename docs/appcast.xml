@@ -3,6 +3,29 @@
     <channel>
         <title>DockPin</title>
         <item>
+            <title>2.4</title>
+            <pubDate>Thu, 24 Dec 2026 23:28:35 +0000</pubDate>
+            <sparkle:version>240</sparkle:version>
+            <sparkle:shortVersionString>2.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <sparkle:fullReleaseNotesLink>https://github.com/green2grey/DockPin/releases/tag/v2.4</sparkle:fullReleaseNotesLink>
+            <description><![CDATA[
+<style>:root{color-scheme:light dark}body{font:13px -apple-system,sans-serif;margin:14px}h3{font-size:13px;margin:14px 0 4px}h3:first-of-type{margin-top:0}ul{margin:0;padding-left:18px}li{margin:3px 0}</style>
+<h3>New</h3>
+<ul>
+<li>A map of your displays in Settings. Click the ones the Dock is allowed on. It also shows where the Dock is, and which of two matching monitors is which.</li>
+<li>Arrange Displays… takes you straight to the display settings in macOS.</li>
+</ul>
+<h3>Improved</h3>
+<ul>
+<li>DockPin now handles the pointer separately from its own window, so a slow moment in the app can't hold up your mouse.</li>
+<li>"Re-anchor Dock Now" is now called "Bring Dock Back".</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/green2grey/DockPin/releases/download/v2.4/DockPin.zip" type="application/octet-stream" sparkle:edSignature="9FBrAhO841Trs9SGKGxKrAZeel3zptlxqDhKBge4kMjLhyPAvaH2HwdIp47BuAlAE5wG/UXUc58DstECPBmWDA==" length="2391286"/>
+        </item>
+        <item>
             <title>2.3.2</title>
             <pubDate>Thu, 24 Dec 2026 22:42:38 +0000</pubDate>
             <sparkle:version>232</sparkle:version>
