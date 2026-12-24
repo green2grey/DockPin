@@ -109,6 +109,13 @@ private func state(
         #expect(rows.last?.name == "Unknown display")
     }
 
+    /// The map draws the displays that are plugged in; a remembered one has no place on it.
+    @Test func onlyConnectedDisplaysHaveAPlaceOnTheMap() {
+        let rows = state([profile(allowed: [monitorID, homeMonitorID])]).displays
+        #expect(rows.map(\.isConnected) == [true, true, false])
+        #expect(rows.map(\.frame) == [laptop.frame, monitor.frame, nil])
+    }
+
     @Test func aStoredIDWithoutASerialCoversEveryDisplayOfThatModel() {
         // Two identical monitors that report no serial are one entry in the profile.
         let model = DisplayStableID(vendorID: 7, modelID: 7, serial: 0)

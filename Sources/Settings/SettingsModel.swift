@@ -31,6 +31,7 @@ protocol SettingsActions: AnyObject {
     func installUpdateAndRelaunch()
     func showUpdateDetails()
     func openAccessibilitySettings()
+    func openDisplaySettings()
     func openLoginItemsSettings()
     func showHelp()
     func showWhatsNew()

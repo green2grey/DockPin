@@ -40,6 +40,8 @@ struct DisplayRow: Identifiable, Equatable, Sendable {
     var name: String
     var isBuiltIn: Bool
     var isConnected: Bool
+    /// Its place in the arrangement (AppKit coordinates); nil when it isn't connected.
+    var frame: CGRect?
     var isAllowed: Bool
     /// The Dock is on this display right now.
     var hasDock: Bool
@@ -229,6 +231,7 @@ extension SettingsState {
                 name: display.localizedName,
                 isBuiltIn: display.isBuiltIn,
                 isConnected: true,
+                frame: display.frame,
                 isAllowed: !covering.isEmpty,
                 hasDock: dockDisplay == display.displayID,
                 blockedReason: isReachable

@@ -56,6 +56,11 @@ struct DisplaysPane: View {
 
     private var displaysSection: some View {
         Section {
+            if showsMap {
+                DisplayMap(displays: state.displays, dockEdge: state.dockEdge) { display, allowed in
+                    model.actions?.setDisplay(display, allowed: allowed)
+                }
+            }
             ForEach(state.displays) { display in
                 Toggle(isOn: Binding(
                     get: { display.isAllowed },
@@ -73,13 +78,24 @@ struct DisplaysPane: View {
                 .help(display.isAllowed && !display.canDisallow ? L("At least one display has to stay allowed.") : "")
             }
         } header: {
-            Text(L("Allow the Dock on"))
+            HStack {
+                Text(L("Allow the Dock on"))
+                Spacer()
+                if showsMap {
+                    Button(L("Arrange Displays…")) { model.actions?.openDisplaySettings() }
+                        .buttonStyle(.link)
+                        .font(.subheadline)
+                }
+            }
         } footer: {
-            SectionFootnote(state.connectedDisplayCount < 2
-                ? L("Connect a second display to use DockPin.")
-                : L("The Dock stays on the displays you allow. At least one has to stay allowed."))
+            SectionFootnote(showsMap
+                ? L("Click a display or use its switch. The Dock stays on the displays you allow, and at least one has to stay allowed.")
+                : L("Connect a second display to use DockPin."))
         }
     }
+
+    /// A map of one display says nothing.
+    private var showsMap: Bool { state.connectedDisplayCount >= 2 }
 
     private var optionsSection: some View {
         Section {
@@ -160,13 +176,13 @@ struct DisplaysPane: View {
     private var reanchorSection: some View {
         Section {
             LabeledContent {
-                Button(L("Re-anchor Now")) { model.actions?.reanchorNow() }
+                Button(L("Bring Back")) { model.actions?.reanchorNow() }
                     .disabled(state.reanchorDisabledReason != nil)
             } label: {
                 RowLabel(
-                    title: L("Re-anchor the Dock"),
+                    title: L("Bring the Dock back"),
                     caption: state.reanchorDisabledReason
-                        ?? L("Brings the Dock back to the allowed display by briefly moving the pointer to its edge.")
+                        ?? L("Briefly moves the pointer to the allowed display’s edge, and the Dock follows.")
                 )
             }
         }
