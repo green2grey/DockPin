@@ -5,9 +5,9 @@ struct DisplayStableID: Codable, Hashable, Sendable {
     var vendorID: UInt32
     var modelID: UInt32
     var serial: UInt32
-    /// For a display that reports no serial: its place (1, 2, …) in the arrangement among the
-    /// connected displays of the same vendor and model. 0 for every other display. Kept apart
-    /// from `serial` so a synthetic identity can never equal a real manufacturer serial.
+    /// For a display that reports no serial, while another of the same vendor and model is
+    /// connected: its place (1, 2, …) in the arrangement among them. 0 for every other display.
+    /// Kept apart from `serial` so a synthetic identity can never equal a real manufacturer serial.
     var position: UInt32
 
     init(vendorID: UInt32, modelID: UInt32, serial: UInt32, position: UInt32 = 0) {
@@ -68,10 +68,16 @@ struct DisplayStableID: Codable, Hashable, Sendable {
             : "\(vendorID)-\(modelID)-\(serial)-p\(position)"
     }
 
-    /// Whether a stored ID stands for this display. A stored ID with a serial names one exact
-    /// display; one without matches every display of that vendor and model.
+    /// Whether a stored ID stands for this display. A stored ID with a serial or a position names
+    /// one exact display; one without matches every display of that vendor and model.
+    ///
+    /// A display without a serial has a position only while another of its model is connected. Once
+    /// the other is unplugged there is nothing left to tell apart, so a stored position stands for
+    /// the one that remains.
     func covers(_ display: DisplayStableID) -> Bool {
-        hasSerial ? self == display : vendorModelKey == display.vendorModelKey
+        guard vendorModelKey == display.vendorModelKey else { return false }
+        guard hasSerial else { return true }
+        return self == display || (position != 0 && !display.hasSerial)
     }
 
     struct VendorModelKey: Codable, Hashable, Sendable {
@@ -124,9 +130,16 @@ struct DisplaySnapshot: Sendable {
     /// to right, then top to bottom) among the displays of the same vendor and model. The position
     /// lives in its own field, never in `serial`, so it can't collide with a real serial. IDs
     /// stored without a position still cover every display of the model, as before.
+    ///
+    /// A display that is the only one of its model gets no position: it needs none, and its number
+    /// would change as soon as its twin is plugged in on the other side.
     static func disambiguatingUnserialed(_ displays: [DisplayDescriptor]) -> [DisplayDescriptor] {
         var result = displays
-        let unserialed = displays.indices.filter { !displays[$0].stableID.hasRealSerial }
+        let connectedOfModel = Dictionary(grouping: displays, by: \.stableID.vendorModelKey).mapValues(\.count)
+        let unserialed = displays.indices.filter {
+            let id = displays[$0].stableID
+            return !id.hasRealSerial && connectedOfModel[id.vendorModelKey, default: 0] > 1
+        }
         let groups = Dictionary(grouping: unserialed) { displays[$0].stableID.vendorModelKey }
         for (_, indices) in groups {
             let ordered = indices.sorted { a, b in
@@ -169,15 +182,8 @@ struct DisplaySnapshot: Sendable {
     }
 
     func displayIDs(matching stableID: DisplayStableID, mirroringPolicy: MirroringPolicy) -> [CGDirectDisplayID] {
-        if stableID.hasSerial {
-            return filtered(for: mirroringPolicy)
-                .filter { $0.stableID == stableID }
-                .map(\.displayID)
-        }
-
-        let key = stableID.vendorModelKey
-        return filtered(for: mirroringPolicy)
-            .filter { $0.stableID.vendorModelKey == key }
+        filtered(for: mirroringPolicy)
+            .filter { stableID.covers($0.stableID) }
             .map(\.displayID)
     }
 }

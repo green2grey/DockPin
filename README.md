@@ -62,6 +62,10 @@ The menu bar icon is a filled pin while the Dock is being held in place, and a w
 
 macOS only shows the Dock on an edge that has no other display beyond it. If the Dock is at the bottom and one monitor sits directly above another, the upper one has no free bottom edge, so the Dock can't live there. DockPin shows this next to the display in Settings. Moving the Dock to the left or right in System Settings, or shifting the displays in Arrangement, fixes it.
 
+### Two monitors of the same model
+
+Some monitors don't report a serial number, or lose it on the way through a dock or adapter. DockPin tells two of the same model apart by where they sit in System Settings → Displays → Arrange: left to right, then top to bottom. If you swap them there, your choice stays with the position, not with the monitor.
+
 ## Privacy
 
 DockPin collects nothing: no analytics, no telemetry, no crash reports. Its only network use is checking for updates and downloading them, from GitHub. It needs Accessibility access to intercept pointer movement at the Dock edge, and uses it for nothing else.

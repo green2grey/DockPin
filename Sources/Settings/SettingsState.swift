@@ -218,6 +218,7 @@ extension SettingsState {
         displayNames: [String: String]
     ) -> [DisplayRow] {
         let allowed = active?.allowedDisplays ?? []
+        let connectedIDs = connected.map(\.stableID)
 
         var rows = connected.map { display -> DisplayRow in
             let covering = active?.allowedIDs(covering: display.stableID) ?? []
@@ -233,8 +234,7 @@ extension SettingsState {
                 blockedReason: isReachable
                     ? nil
                     : L("Can’t host the Dock on the %@: %@", dockEdge.nameInSentence, dockEdge.blockedDirectionDescription),
-                // Turning this display off removes every stored ID that covers it.
-                canDisallow: allowed.count - covering.count >= 1
+                canDisallow: active?.allowedDisplays(turningOff: display.stableID, connected: connectedIDs).isEmpty == false
             )
         }
 

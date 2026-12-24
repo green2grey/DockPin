@@ -68,6 +68,23 @@ struct DockProfile: Codable, Identifiable, Sendable, Equatable {
         allowedDisplays.contains { $0.covers(display) }
     }
 
+    /// What `allowedDisplays` becomes when one display is turned off. Empty means it can't be: a
+    /// profile always keeps one allowed display.
+    ///
+    /// An ID stored without a serial or position (every one saved before 2.3.2, for a monitor that
+    /// reports no serial) covers all connected displays of its model. Removing it would turn the
+    /// others off too, so they are put back under IDs of their own.
+    func allowedDisplays(turningOff display: DisplayStableID, connected: [DisplayStableID]) -> Set<DisplayStableID> {
+        // An unplugged display is listed by its stored ID; that entry is all there is to remove.
+        guard connected.contains(display) else { return allowedDisplays.subtracting([display]) }
+
+        let covering = allowedIDs(covering: display)
+        let others = connected.filter { other in
+            other != display && covering.contains { $0.covers(other) }
+        }
+        return allowedDisplays.subtracting(covering).union(others)
+    }
+
     mutating func sanitize() {
         if customOverrideKey != nil {
             overrideModifier = .none
