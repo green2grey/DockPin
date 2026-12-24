@@ -6,6 +6,16 @@ offered that update, and in the app under Settings → General → What's New.
 Keep each item on one line and in plain words: the build script turns the entry for the version
 being released into the update feed's release notes.
 
+## 2.4
+
+### New
+- A map of your displays in Settings. Click the ones the Dock is allowed on. It also shows where the Dock is, and which of two matching monitors is which.
+- Arrange Displays… takes you straight to the display settings in macOS.
+
+### Improved
+- DockPin now handles the pointer separately from its own window, so a slow moment in the app can't hold up your mouse.
+- "Re-anchor Dock Now" is now called "Bring Dock Back".
+
 ## 2.3.2
 
 - Two monitors of the same model can now be turned on or off separately, even if they don't report a serial number. DockPin tells them apart by where they sit in System Settings → Displays → Arrange, so if you swap them there, your choice stays with the position.
