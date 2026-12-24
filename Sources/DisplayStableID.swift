@@ -151,6 +151,9 @@ struct DisplaySnapshot: Sendable {
             }
             for (ordinal, index) in ordered.enumerated() {
                 result[index].stableID.position = UInt32(ordinal + 1)
+                // "No serial" is reported as 0 or as 0xFFFFFFFF. Use one of them, so the identity
+                // depends on the position alone.
+                result[index].stableID.serial = 0
             }
         }
         return result

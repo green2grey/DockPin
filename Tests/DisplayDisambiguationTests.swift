@@ -65,6 +65,16 @@ struct DisplayDisambiguationTests {
         #expect(result.allSatisfy { legacy.covers($0.stableID) })
     }
 
+    /// Two monitors of one model can report a missing serial differently. The choice still has to
+    /// follow the position when they are swapped.
+    @Test func aMissingSerialIsTheSameHoweverItIsReported() {
+        let before = DisplaySnapshot.disambiguatingUnserialed([display(3, x: 0), display(7, x: 1920, serial: 0xFFFF_FFFF)])
+        let swapped = DisplaySnapshot.disambiguatingUnserialed([display(3, x: 1920), display(7, x: 0, serial: 0xFFFF_FFFF)])
+        #expect(before[0].stableID == swapped[1].stableID)
+        #expect(before[1].stableID == swapped[0].stableID)
+        #expect(before[0].stableID != before[1].stableID)
+    }
+
     @Test func theOnlyDisplayOfItsModelGetsNoPosition() {
         let other = display(9, x: 1920, model: 0x1111)
         let result = DisplaySnapshot.disambiguatingUnserialed([display(3, x: 0), other])
