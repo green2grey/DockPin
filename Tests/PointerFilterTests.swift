@@ -197,6 +197,26 @@ private final class FakeSystem: Sendable {
         #expect(state.lastOverrideUptime != nil)
     }
 
+    /// Pinning is switched off at the very moment the tap is being turned back on.
+    @Test func stoppingWinsOverTurningTheTapBackOn() throws {
+        let fake = FakeSystem()
+        let held = OSAllocatedUnfairLock<PointerFilter?>(initialState: nil)
+        var system = fake.system
+        system.setTapEnabled = { [record = fake.record] _, enabled in
+            // The stop gets in just before the tap goes on, after every check that came earlier.
+            if enabled { held.withLock { filter in defer { filter = nil }; return filter }?.stop() }
+            record.withLock { $0.isTapOn = enabled }
+        }
+        // Long enough that only the event below turns the tap back on.
+        let filter = PointerFilter(state: PointerFilterState(), system: system, healthCheckInterval: 60) { _ in }
+        #expect(filter.start())
+        while !fake.record.withLock({ $0.isTapOn }) { usleep(1000) }
+
+        held.withLock { $0 = filter }
+        filter.handle(try event(.mouseMoved, at: .zero), type: .tapDisabledByTimeout)
+        #expect(!fake.record.withLock { $0.isTapOn })
+    }
+
     @Test func aStoppedFilterLeavesEventsAlone() throws {
         let filter = filter(PointerFilterState())
         filter.stop()

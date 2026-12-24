@@ -239,6 +239,15 @@ final class PointerFilter: @unchecked Sendable {
         lifecycle.withLock { $0.isStopped }
     }
 
+    /// Turns the tap on, unless the filter has been stopped. `stop` can arrive from the main thread
+    /// at any point here. It raises its flag first and turns the tap off second, so looking at the
+    /// flag after turning the tap on leaves it off whichever comes first.
+    private func turnOn(_ tap: CFMachPort) {
+        guard !isStopped else { return }
+        system.setTapEnabled(tap, true)
+        if isStopped { system.setTapEnabled(tap, false) }
+    }
+
     private func run(_ tap: CFMachPort) {
         let runLoop = CFRunLoopGetCurrent()
         let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
@@ -256,7 +265,7 @@ final class PointerFilter: @unchecked Sendable {
             timer.tolerance = healthCheckInterval / 5
             RunLoop.current.add(timer, forMode: .common)
 
-            system.setTapEnabled(tap, true)
+            turnOn(tap)
             CFRunLoopRun()
 
             timer.invalidate()
@@ -281,7 +290,7 @@ final class PointerFilter: @unchecked Sendable {
         // macOS can switch a tap off (after a timeout, across sleep) without the callback
         // hearing about it; without this DockPin would silently stop blocking.
         if !system.isTapEnabled(tap) {
-            system.setTapEnabled(tap, true)
+            turnOn(tap)
         }
     }
 
@@ -296,7 +305,7 @@ final class PointerFilter: @unchecked Sendable {
             // longer allowed to run. In that case the tap stays off and the next health check
             // (at most about half a second away) tears it down, outside its own callback.
             if system.isProcessTrusted(), let tap {
-                system.setTapEnabled(tap, true)
+                turnOn(tap)
             }
             return
         }
