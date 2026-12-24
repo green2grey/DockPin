@@ -6,6 +6,10 @@ offered that update, and in the app under Settings → General → What's New.
 Keep each item on one line and in plain words: the build script turns the entry for the version
 being released into the update feed's release notes.
 
+## 2.3.2
+
+- Two monitors of the same model can now be turned on or off separately, even if they don't report a serial number. DockPin tells them apart by where they sit in System Settings → Displays → Arrange, so if you swap them there, your choice stays with the position.
+
 ## 2.3.1
 
 - The menu bar icon no longer shows a tooltip. It only repeated the first line of the menu, and came up whenever the pointer passed the menu bar.
