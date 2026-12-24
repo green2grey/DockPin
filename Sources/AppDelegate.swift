@@ -117,9 +117,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                              suspensionBehavior: .deliverImmediately)
 
         monitor.onAccessibilityLost = { [weak self] in
-            MainActor.assumeIsolated {
-                self?.applyCurrentState(snapshot: .current())
-            }
+            self?.applyCurrentState(snapshot: .current())
         }
 
         #if DOCKPIN_DEV
@@ -303,47 +301,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ).target
     }
 
-    struct ReanchorPlan {
-        var target: DisplayEdgeReachability?
-        var disabledReason: String?
-    }
-
     func reanchorPlan(
         activeProfile: DockProfile?,
         resolvedAllowed: Set<CGDirectDisplayID>,
         reachability: [CGDirectDisplayID: DisplayEdgeReachability]
     ) -> ReanchorPlan {
-        guard let activeProfile else {
-            return ReanchorPlan(target: nil, disabledReason: L("Set up DockPin first."))
-        }
-        guard activeProfile.isEnabled else {
-            return ReanchorPlan(target: nil, disabledReason: L("Turn on pinning first."))
-        }
-        guard isAccessibilityTrusted() else {
-            return ReanchorPlan(target: nil, disabledReason: L("Grant Accessibility access first."))
-        }
-        guard NSScreen.screensHaveSeparateSpaces else {
-            return ReanchorPlan(target: nil, disabledReason: L("Needs “Displays have separate Spaces” turned on."))
-        }
-        guard reachability.count >= 2 else {
-            return ReanchorPlan(target: nil, disabledReason: L("Needs two or more displays."))
-        }
-        guard !resolvedAllowed.isEmpty else {
-            return ReanchorPlan(target: nil, disabledReason: L("None of the allowed displays is connected."))
-        }
-        guard resolvedAllowed.count == 1, let displayID = resolvedAllowed.first else {
-            return ReanchorPlan(
-                target: nil,
-                disabledReason: L("Works when exactly one connected display is allowed, so DockPin knows where to send the Dock.")
-            )
-        }
-        guard let target = reachability[displayID] else {
-            return ReanchorPlan(target: nil, disabledReason: L("The allowed display isn’t available right now."))
-        }
-        guard target.isReachable else {
-            return ReanchorPlan(target: nil, disabledReason: target.blockedReason)
-        }
-        return ReanchorPlan(target: target, disabledReason: nil)
+        ReanchorPlan(
+            activeProfile: activeProfile,
+            resolvedAllowed: resolvedAllowed,
+            reachability: reachability,
+            isAccessibilityTrusted: isAccessibilityTrusted(),
+            hasSeparateSpaces: NSScreen.screensHaveSeparateSpaces
+        )
     }
 
     // MARK: - Deciding what to do
